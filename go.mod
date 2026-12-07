@@ -1,4 +1,4 @@
-module github.com/netcracker/qubership-core-lib-go-dbaas-mongo-client/v3
+module github.com/netcracker/qubership-core-lib-go-dbaas-mongo-client/v4
 
 go 1.26.5
 
