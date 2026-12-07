@@ -77,7 +77,7 @@ default one will be used. More about classifiers [here](#classifier)
 | Name         | Description                                                                                    | type                                                                                                                                                                      |
 |--------------|------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Classifier   | function which builds classifier from context. Classifier should be unique for each mongo db.  | func(ctx context.Context) map[string]interface{}                                                                                                                          |
-| BaseDbParams | Specific parameters for database creation and getting connection.                              | [DbCreationParams](https://github.com/netcracker/qubership-core-lib-go-dbaas-base-client/blob/main#basedbparams)   |
+| BaseDbParams | Specific parameters for database creation and getting connection.                              | [DbCreationParams](https://github.com/Netcracker/qubership-core-lib-go-dbaas-base-client/blob/main/README.md#basedbparams)   |
 
 Example how to create an instance of Database.
 ```go
