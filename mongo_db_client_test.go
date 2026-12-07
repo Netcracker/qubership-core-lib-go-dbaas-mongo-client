@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"net/http"
 	"strings"
+	"testing"
+	"time"
 
 	dbaasbase "github.com/netcracker/qubership-core-lib-go-dbaas-base-client/v3"
 	"github.com/netcracker/qubership-core-lib-go-dbaas-base-client/v3/cache"
@@ -28,6 +30,21 @@ const (
 	testContainerDb       = "admin"
 	wrongPassword         = "wrongPwd"
 )
+
+func TestIsPasswordValid_NonAuthenticationPingError(t *testing.T) {
+	client, err := mongo.Connect(options.Client().
+		ApplyURI("mongodb://127.0.0.1:1").
+		SetServerSelectionTimeout(200 * time.Millisecond))
+	assert.NoError(t, err)
+	t.Cleanup(func() {
+		_ = client.Disconnect(context.Background())
+	})
+
+	valid := (&MongoDbClientImpl{}).isPasswordValid(cachedMongoDatabase{
+		mongoDb: client.Database(testContainerDb),
+	}, context.Background())
+	assert.True(t, valid)
+}
 
 func (suite *DatabaseTestSuite) TestMongoClient_NewClient() {
 	ctx := context.Background()
