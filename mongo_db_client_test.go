@@ -21,6 +21,7 @@ import (
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
+	"go.mongodb.org/mongo-driver/v2/x/mongo/driver/auth"
 )
 
 const (
@@ -30,6 +31,14 @@ const (
 	testContainerDb       = "admin"
 	wrongPassword         = "wrongPwd"
 )
+
+func TestAuthFailure_WrappedAuthErrorWithOtherCode(t *testing.T) {
+	wrapped := mongo.CommandError{Code: 8000, Wrapped: &auth.Error{}}
+	assert.True(t, authFailure(wrapped))
+	assert.False(t, authFailure(mongo.CommandError{Code: 8000}))
+	assert.True(t, authFailure(mongo.CommandError{Code: authenticationFailedCode}))
+	assert.True(t, authFailure(&auth.Error{}))
+}
 
 func TestIsPasswordValid_NonAuthenticationPingError(t *testing.T) {
 	client, err := mongo.Connect(options.Client().

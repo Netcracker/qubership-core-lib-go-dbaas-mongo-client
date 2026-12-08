@@ -10,7 +10,7 @@
 This module provides convenient way of interaction with **mongo** databases provided by dbaas-aggregator.
 `Mongo dbaas go client` supports _multi-tenancy_ and can work with both _service_ and _tenant_ databases.
 
-v4 is a new module path. It is not a drop-in replacement for v3. See [Changelog](CHANGELOG.md). Driver v1 to v2 breaking changes are in [Migrating from 1.x to 2.0](https://github.com/mongodb/mongo-go-driver/blob/v2.10.1/docs/migration-2.0.md).
+v4 is a new module path. It is not a drop-in replacement for v3. See [Changelog](CHANGELOG.md). v4 needs MongoDB Server 4.4 or later. Driver v1 to v2 breaking changes are in [Migrating from 1.x to 2.0](https://github.com/mongodb/mongo-go-driver/blob/v2.10.1/docs/migration-2.0.md).
 
 > **NOTE** If you want to migrate your service from go-microservice-core to new mongo-client please check our
 > [migration guide](docs/mongo-client-migration-guide.md)

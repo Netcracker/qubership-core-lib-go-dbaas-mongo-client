@@ -115,14 +115,22 @@ func (m *MongoDbClientImpl) getNewConnectionProperties(ctx context.Context, clas
 
 func (m *MongoDbClientImpl) isPasswordValid(db cachedMongoDatabase, ctx context.Context) bool {
 	if err := db.mongoDb.Client().Ping(ctx, readpref.Primary()); err != nil {
-		var cmdErr mongo.CommandError
-		if errors.As(err, &cmdErr) {
-			return cmdErr.Code != authenticationFailedCode
-		}
-		var authErr *auth.Error
-		return !errors.As(err, &authErr)
+		return !authFailure(err)
 	}
 	return true
+}
+
+// authFailure reports a bad password. v2 may wrap *auth.Error in CommandError with a code other than 18.
+func authFailure(err error) bool {
+	var authErr *auth.Error
+	if errors.As(err, &authErr) {
+		return true
+	}
+	var cmdErr mongo.CommandError
+	if errors.As(err, &cmdErr) {
+		return cmdErr.Code == authenticationFailedCode
+	}
+	return false
 }
 
 func buildMongoOptions(userOptions *options.ClientOptions, logicalDb dbaasbasemodel.LogicalDb) (*options.ClientOptions, error) {
