@@ -3,7 +3,7 @@
 ## v4
 
 Module path is `github.com/netcracker/qubership-core-lib-go-dbaas-mongo-client/v4`.
-v3 stays on `go.mongodb.org/mongo-driver` v1 and is not compatible with v4.
+The major version was incremented because driver `go.mongodb.org/mongo-driver/v2` is incompatible with code base written against `go.mongodb.org/mongo-driver` v1.
 
 ### Breaking
 
