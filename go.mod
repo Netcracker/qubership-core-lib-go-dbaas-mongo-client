@@ -7,7 +7,7 @@ require (
 	github.com/netcracker/qubership-core-lib-go/v3 v3.16.1
 	github.com/stretchr/testify v1.12.1
 	github.com/testcontainers/testcontainers-go v0.45.0
-	go.mongodb.org/mongo-driver/v2 v2.10.1
+	go.mongodb.org/mongo-driver/v2 v2.10.2
 )
 
 require (
