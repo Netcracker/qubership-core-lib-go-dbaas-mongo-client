@@ -6,19 +6,22 @@ import (
 	"fmt"
 	"net/http"
 	"strings"
+	"testing"
+	"time"
 
 	dbaasbase "github.com/netcracker/qubership-core-lib-go-dbaas-base-client/v3"
 	"github.com/netcracker/qubership-core-lib-go-dbaas-base-client/v3/cache"
 	dbaasbasemodel "github.com/netcracker/qubership-core-lib-go-dbaas-base-client/v3/model"
 	"github.com/netcracker/qubership-core-lib-go-dbaas-base-client/v3/model/rest"
 	. "github.com/netcracker/qubership-core-lib-go-dbaas-base-client/v3/testutils"
-	"github.com/netcracker/qubership-core-lib-go-dbaas-mongo-client/v3/model"
+	"github.com/netcracker/qubership-core-lib-go-dbaas-mongo-client/v4/model"
 	"github.com/stretchr/testify/assert"
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/wait"
-	"go.mongodb.org/mongo-driver/bson"
-	"go.mongodb.org/mongo-driver/mongo"
-	"go.mongodb.org/mongo-driver/mongo/options"
+	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
+	"go.mongodb.org/mongo-driver/v2/mongo/options"
+	"go.mongodb.org/mongo-driver/v2/x/mongo/driver/auth"
 )
 
 const (
@@ -28,6 +31,29 @@ const (
 	testContainerDb       = "admin"
 	wrongPassword         = "wrongPwd"
 )
+
+func TestAuthFailure_WrappedAuthErrorWithOtherCode(t *testing.T) {
+	wrapped := mongo.CommandError{Code: 8000, Wrapped: &auth.Error{}}
+	assert.True(t, authFailure(wrapped))
+	assert.False(t, authFailure(mongo.CommandError{Code: 8000}))
+	assert.True(t, authFailure(mongo.CommandError{Code: authenticationFailedCode}))
+	assert.True(t, authFailure(&auth.Error{}))
+}
+
+func TestIsPasswordValid_NonAuthenticationPingError(t *testing.T) {
+	client, err := mongo.Connect(options.Client().
+		ApplyURI("mongodb://127.0.0.1:1").
+		SetServerSelectionTimeout(200 * time.Millisecond))
+	assert.NoError(t, err)
+	t.Cleanup(func() {
+		_ = client.Disconnect(context.Background())
+	})
+
+	valid := (&MongoDbClientImpl{}).isPasswordValid(cachedMongoDatabase{
+		mongoDb: client.Database(testContainerDb),
+	}, context.Background())
+	assert.True(t, valid)
+}
 
 func (suite *DatabaseTestSuite) TestMongoClient_NewClient() {
 	ctx := context.Background()

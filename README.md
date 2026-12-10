@@ -10,6 +10,8 @@
 This module provides convenient way of interaction with **mongo** databases provided by dbaas-aggregator.
 `Mongo dbaas go client` supports _multi-tenancy_ and can work with both _service_ and _tenant_ databases.
 
+The major version was incremented because driver `go.mongodb.org/mongo-driver/v2` is incompatible with code base written against `go.mongodb.org/mongo-driver` v1. It needs MongoDB Server 4.4 or later. See [Changelog](CHANGELOG.md) and [Migrating from 1.x to 2.0](https://github.com/mongodb/mongo-go-driver/blob/v2.10.1/docs/migration-2.0.md).
+
 > **NOTE** If you want to migrate your service from go-microservice-core to new mongo-client please check our
 > [migration guide](docs/mongo-client-migration-guide.md)
 
@@ -27,7 +29,7 @@ This module provides convenient way of interaction with **mongo** databases prov
 
 To get `mongo dbaas client` use
 ```go
- go get github.com/netcracker/qubership-core-lib-go-dbaas-mongo-client@<latest released version>
+ go get github.com/netcracker/qubership-core-lib-go-dbaas-mongo-client/v4@<latest released version>
 ```
 
 List of all released versions may be found [here](https://github.com/netcracker/qubership-core-lib-go-dbaas-mongo-client/tags)
@@ -258,9 +260,9 @@ import (
 	"github.com/netcracker/qubership-core-lib-go/v3/logging"
     dbaasbase "github.com/netcracker/qubership-core-lib-go-dbaas-base-client/v3"
     "github.com/netcracker/qubership-core-lib-go-dbaas-base-client/v3/model/rest"
-	mongodbaas "github.com/netcracker/qubership-core-lib-go-dbaas-mongo-client"
+	mongodbaas "github.com/netcracker/qubership-core-lib-go-dbaas-mongo-client/v4"
 	"github.com/netcracker/qubership-core-lib-go/v3/context-propagation/baseproviders/tenant"
-	"go.mongodb.org/mongo-driver/mongo/options"
+	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
 var logger logging.Logger
