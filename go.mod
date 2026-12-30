@@ -8,7 +8,7 @@ require (
 	github.com/netcracker/qubership-core-lib-go/v3 v3.10.0
 	github.com/stretchr/testify v1.11.1
 	github.com/testcontainers/testcontainers-go v0.41.0
-	go.mongodb.org/mongo-driver v1.17.9
+	go.mongodb.org/mongo-driver v1.17.10
 )
 
 require (
